@@ -3,14 +3,17 @@
 class Lbo < Formula
   desc "Quota-budgeted agent loops for Claude Code and Codex"
   homepage "https://github.com/alponitnatsoc/lbo"
-  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.7.2.tar.gz"
-  sha256 "10fdc35d91b740783f1f31b165f6b27c31d4d5aff20ad742a2d8241e7fdb445a"
+  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "2a1f1d5951eba127969a584d4b6716873a4b28ca1b49379d4fd11a600a650f57"
   license "PolyForm-Noncommercial-1.0.0"
 
+  depends_on "rust" => :build # builds the Rust part of lbo; not needed to run it
   depends_on "jq"
   depends_on "uv" # `lbo setup` installs graphify (a Python tool) with it
 
   def install
+    system "cargo", "install", *std_cargo_args(root: libexec, path: "core")
+    rm_r "core/target"
     libexec.install Dir["*"]
     # opt_libexec stays the same across upgrades, so skill links, agent files and permission rules keep working
     (bin/"lbo").write_env_script libexec/"scripts/lbo.sh", LBO_SKILL_DIR: opt_libexec
@@ -26,5 +29,8 @@ class Lbo < Formula
 
   test do
     assert_match "Get started", shell_output("#{bin}/lbo help")
+    assert_path_exists libexec/"bin/lbo-core"
+    system "git", "init", "-q"
+    assert_match "loop: RUN", shell_output("#{bin}/lbo status")
   end
 end
