@@ -1,4 +1,5 @@
 name: brew test
+# Linux only, so a red run is always a real failure. tests-macos.yml does the same on a Mac; keep the two in step.
 on:
   push:
     branches: [main]
@@ -7,14 +8,8 @@ permissions:
   contents: read
 jobs:
   test:
-    name: Style, audit, install, test (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    # GitHub's hosted macOS runners are sometimes unavailable; their result shows, but only Linux gates.
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
+    name: Style, audit, install, test
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
