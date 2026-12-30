@@ -3,8 +3,8 @@
 class Lbo < Formula
   desc "Quota-budgeted agent loops for Claude Code and Codex"
   homepage "https://github.com/alponitnatsoc/lbo"
-  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "eebd60da500f26c2b076c38eaa5575a8e2ee382b31f2b1c189553917f342c2d5"
+  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.7.2.tar.gz"
+  sha256 "10fdc35d91b740783f1f31b165f6b27c31d4d5aff20ad742a2d8241e7fdb445a"
   license "PolyForm-Noncommercial-1.0.0"
 
   depends_on "jq"
