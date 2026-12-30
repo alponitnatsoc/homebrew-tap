@@ -1,20 +1,52 @@
 # Homebrew formula template for the lbo command. packaging/homebrew/bump.sh fills in the version and
-# checksum and writes Formula/lbo.rb into a tap clone (github.com/alponitnatsoc/homebrew-tap).
+# checksums and writes Formula/lbo.rb into a tap clone (github.com/alponitnatsoc/homebrew-tap).
 class Lbo < Formula
   desc "Quota-budgeted agent loops for Claude Code and Codex"
   homepage "https://github.com/alponitnatsoc/lbo"
-  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "2a1f1d5951eba127969a584d4b6716873a4b28ca1b49379d4fd11a600a650f57"
+  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.8.1.tar.gz"
+  sha256 "d69c6373548c6b9bcba3aa0d60e0d9e38ccd79b3c2d1ca942dbd07cbfac3e143"
   license "PolyForm-Noncommercial-1.0.0"
 
-  depends_on "rust" => :build # builds the Rust part of lbo; not needed to run it
   depends_on "jq"
   depends_on "uv" # `lbo setup` installs graphify (a Python tool) with it
 
+  # The Rust part of lbo, built by the Release workflow, so installing needs no Rust
+  on_macos do
+    on_arm do
+      resource "core" do
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.8.1/lbo-core-0.8.1-aarch64-apple-darwin.tar.gz"
+        sha256 "041f7da55f89d582a2c2202891a48d3886f38551d4c76e83532253a8d3230a5c"
+      end
+    end
+    on_intel do
+      resource "core" do
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.8.1/lbo-core-0.8.1-x86_64-apple-darwin.tar.gz"
+        sha256 "de56a782526fe6e592c414b3879e33b83d57626e13bd3c42e963824319139f0f"
+      end
+    end
+  end
+
+  on_linux do
+    on_arm do
+      resource "core" do
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.8.1/lbo-core-0.8.1-aarch64-unknown-linux-musl.tar.gz"
+        sha256 "e0856508fb77cf3e6250f91a2a25c64893f9ccaf414c291eaf7c593d93bcfb76"
+      end
+    end
+    on_intel do
+      resource "core" do
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.8.1/lbo-core-0.8.1-x86_64-unknown-linux-musl.tar.gz"
+        sha256 "15746cb0a2ab6c3854f59715ac03c0b4658140f62d3b5105b464e3ec65b11b0a"
+      end
+    end
+  end
+
   def install
-    system "cargo", "install", *std_cargo_args(root: libexec, path: "core")
-    rm_r "core/target"
     libexec.install Dir["*"]
+    resource("core").stage do
+      (libexec/"bin").install "lbo-core"
+      libexec.install "licenses"
+    end
     # opt_libexec stays the same across upgrades, so skill links, agent files and permission rules keep working
     (bin/"lbo").write_env_script libexec/"scripts/lbo.sh", LBO_SKILL_DIR: opt_libexec
     (bin/"lbo-loop").write_env_script libexec/"scripts/loop.sh", LBO_SKILL_DIR: opt_libexec
