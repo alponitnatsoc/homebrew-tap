@@ -3,8 +3,8 @@
 class Lbo < Formula
   desc "Quota-budgeted agent loops for Claude Code and Codex"
   homepage "https://github.com/alponitnatsoc/lbo"
-  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.9.0.tar.gz"
-  sha256 "88a5c3cee7b88cfbd519be8165ee0e340378f38fd8ced29432ef39cbf570481c"
+  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.9.1.tar.gz"
+  sha256 "44ee2f778150f9637c0a34de2f598d0c0111cb31a410345b1b8244ff0ac62dbb"
   license "PolyForm-Noncommercial-1.0.0"
 
   depends_on "jq"
@@ -14,14 +14,14 @@ class Lbo < Formula
   on_macos do
     on_arm do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.0/lbo-core-0.9.0-aarch64-apple-darwin.tar.gz"
-        sha256 "0e61ccfaa3841b7de8030274fcc32048dea58e7b920614c32a7b0cb90406550c"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.1/lbo-core-0.9.1-aarch64-apple-darwin.tar.gz"
+        sha256 "4a4e71337677fa324a66fae34e9be18a35f4ded12bbae1d4e92c40d8539e5907"
       end
     end
     on_intel do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.0/lbo-core-0.9.0-x86_64-apple-darwin.tar.gz"
-        sha256 "c012a0e2f737ebe09cb325a98f649307f82299319a9a9f1a7e89a4dc242c312a"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.1/lbo-core-0.9.1-x86_64-apple-darwin.tar.gz"
+        sha256 "e3c225d4730b5c9d471921c9335ade0828dfa3e47d5ab563e69806a7d3b1b284"
       end
     end
   end
@@ -29,14 +29,14 @@ class Lbo < Formula
   on_linux do
     on_arm do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.0/lbo-core-0.9.0-aarch64-unknown-linux-musl.tar.gz"
-        sha256 "a413cf76841b915369add8cc16f6d15d8fca8b9e63fe9f252e87d965e287ff23"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.1/lbo-core-0.9.1-aarch64-unknown-linux-musl.tar.gz"
+        sha256 "97a36bf6d73208fb46cd35386242044c5725aaf8e03f835bd81e29265ba9d1e0"
       end
     end
     on_intel do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.0/lbo-core-0.9.0-x86_64-unknown-linux-musl.tar.gz"
-        sha256 "486170404cc7072f50acebf09f1addacec0f3a4f33abd6b79cc42f7503b7aa9a"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.1/lbo-core-0.9.1-x86_64-unknown-linux-musl.tar.gz"
+        sha256 "99d9dafd506b9cb7068f62c10cbfc811aae957e330f04491fb49dd3b455169a0"
       end
     end
   end
