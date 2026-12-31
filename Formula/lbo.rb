@@ -3,25 +3,25 @@
 class Lbo < Formula
   desc "Quota-budgeted agent loops for Claude Code and Codex"
   homepage "https://github.com/alponitnatsoc/lbo"
-  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "44ee2f778150f9637c0a34de2f598d0c0111cb31a410345b1b8244ff0ac62dbb"
+  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.10.0.tar.gz"
+  sha256 "c2840dce8d63e25e91ba6f39dfbded498fcd2665b0ba7fad09cc531841e2cd86"
   license "PolyForm-Noncommercial-1.0.0"
 
   depends_on "jq"
-  depends_on "uv" # `lbo setup` installs graphify (a Python tool) with it
+  uses_from_macos "perl"
 
   # The Rust part of lbo, built by the Release workflow, so installing needs no Rust
   on_macos do
     on_arm do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.1/lbo-core-0.9.1-aarch64-apple-darwin.tar.gz"
-        sha256 "4a4e71337677fa324a66fae34e9be18a35f4ded12bbae1d4e92c40d8539e5907"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.10.0/lbo-core-0.10.0-aarch64-apple-darwin.tar.gz"
+        sha256 "ccb884f90c82e95eecc84901e6fad4c04feb0bf3fcff563b38876da254f34864"
       end
     end
     on_intel do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.1/lbo-core-0.9.1-x86_64-apple-darwin.tar.gz"
-        sha256 "e3c225d4730b5c9d471921c9335ade0828dfa3e47d5ab563e69806a7d3b1b284"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.10.0/lbo-core-0.10.0-x86_64-apple-darwin.tar.gz"
+        sha256 "5d79d0253729554416daea88d65020abf53a03f7e6169655c5f0f3195b546722"
       end
     end
   end
@@ -29,14 +29,14 @@ class Lbo < Formula
   on_linux do
     on_arm do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.1/lbo-core-0.9.1-aarch64-unknown-linux-musl.tar.gz"
-        sha256 "97a36bf6d73208fb46cd35386242044c5725aaf8e03f835bd81e29265ba9d1e0"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.10.0/lbo-core-0.10.0-aarch64-unknown-linux-musl.tar.gz"
+        sha256 "d5012496324541f205268efe8820c1e7f985e8ff63cfc8edd4c9eb75c639973d"
       end
     end
     on_intel do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.9.1/lbo-core-0.9.1-x86_64-unknown-linux-musl.tar.gz"
-        sha256 "99d9dafd506b9cb7068f62c10cbfc811aae957e330f04491fb49dd3b455169a0"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.10.0/lbo-core-0.10.0-x86_64-unknown-linux-musl.tar.gz"
+        sha256 "4939082fdf1f7166b643d17a59c4063140c26a3a7f1a3f666fc337e94ccb002b"
       end
     end
   end
@@ -55,7 +55,7 @@ class Lbo < Formula
   def caveats
     <<~EOS
       Run `lbo setup` now and after every `brew upgrade lbo`, so Claude Code and Codex use this version.
-      `lbo setup` also installs graphify, the local code graph, with uv.
+      Graphify is optional. Normal search works without it.
     EOS
   end
 
@@ -63,6 +63,6 @@ class Lbo < Formula
     assert_match "Get started", shell_output("#{bin}/lbo help")
     assert_path_exists libexec/"bin/lbo-core"
     system "git", "init", "-q", "repo" # not in the test's home folder: lbo keeps its state there, outside any repo
-    cd("repo") { assert_match "loop: RUN", shell_output("#{bin}/lbo status") }
+    cd("repo") { assert_match "not initialized", shell_output("#{bin}/lbo status") }
   end
 end
