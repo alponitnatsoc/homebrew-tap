@@ -3,8 +3,8 @@
 class Lbo < Formula
   desc "Quota-budgeted agent loops for Claude Code and Codex"
   homepage "https://github.com/alponitnatsoc/lbo"
-  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.10.1.tar.gz"
-  sha256 "32ef627cd387d48d5e54d2427d2b0cd9a9d5ae5e3f2f3c02dcd667a31a5c6791"
+  url "https://github.com/alponitnatsoc/lbo/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "9bfc082911ca053669f5b928c5e33933424676862a3a62f3179a905755110199"
   license "PolyForm-Noncommercial-1.0.0"
 
   depends_on "jq"
@@ -14,14 +14,14 @@ class Lbo < Formula
   on_macos do
     on_arm do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.10.1/lbo-core-0.10.1-aarch64-apple-darwin.tar.gz"
-        sha256 "4431533ff69745c742d9920db706f857e0a6b1dfe37f322b971b44fffdb33bed"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.11.0/lbo-core-0.11.0-aarch64-apple-darwin.tar.gz"
+        sha256 "db33516d9299551f94fb94384c03e06511d437c37af35ccd3a5ccc045b303e35"
       end
     end
     on_intel do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.10.1/lbo-core-0.10.1-x86_64-apple-darwin.tar.gz"
-        sha256 "92ea1dd32d8adeac895ffb5041d070c0c6204e2a4fa400809528a7207cb28b0b"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.11.0/lbo-core-0.11.0-x86_64-apple-darwin.tar.gz"
+        sha256 "97c94ba02cc4f2e4f3ce104ae8ef4c0ccce2562e4d054eecd089821fd658e5fc"
       end
     end
   end
@@ -29,14 +29,14 @@ class Lbo < Formula
   on_linux do
     on_arm do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.10.1/lbo-core-0.10.1-aarch64-unknown-linux-musl.tar.gz"
-        sha256 "4bdf79ff9827681f2f7be643c6e0893e75c80b53c87b4f24aee7522d1c92ad02"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.11.0/lbo-core-0.11.0-aarch64-unknown-linux-musl.tar.gz"
+        sha256 "d96dc2fc5c247fc127fbb4d52d6b8d5c9b50631f76d4616dafff5ba734326697"
       end
     end
     on_intel do
       resource "core" do
-        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.10.1/lbo-core-0.10.1-x86_64-unknown-linux-musl.tar.gz"
-        sha256 "9c41e065e7c6c9c14d9546111eadc1eeeebdcb25ffdcfbdf0b4adad9fc1e1b8a"
+        url "https://github.com/alponitnatsoc/lbo/releases/download/v0.11.0/lbo-core-0.11.0-x86_64-unknown-linux-musl.tar.gz"
+        sha256 "db409b41998d250c732996efcaf94bb260f9108722d8484869c701a4ad61c3c9"
       end
     end
   end
@@ -54,7 +54,7 @@ class Lbo < Formula
 
   def caveats
     <<~EOS
-      Run `lbo setup` now and after every `brew upgrade lbo`, so Claude Code and Codex use this version.
+      Run `lbo setup` for the first installation. After an upgrade, open a new agent session.
       Graphify is optional. Normal search works without it.
     EOS
   end
